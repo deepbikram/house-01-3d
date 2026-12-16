@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>House 01 · First floor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#272b25;font:14px Arial,sans-serif}canvas,#drawing,#tags{position:absolute;inset:0;touch-action:none}canvas{cursor:grab}canvas:active{cursor:grabbing}#drawing{background:#fff url(plan.png) center/contain no-repeat;inset:90px 0}#tags{pointer-events:none;overflow:hidden}span{position:absolute;transform:translate(-50%,-50%);background:#fffcf4ec;padding:6px 11px;border-radius:6px;white-space:nowrap;font-size:12px;text-align:center;box-shadow:0 2px 8px #3212}header,footer,nav{display:flex;align-items:center;justify-content:space-between}header,footer{position:fixed;left:3%;right:3%;top:24px}footer{top:auto;bottom:22px}strong{font:normal 28px Georgia;letter-spacing:-1px}small{display:block;color:#64695f;margin-top:4px}nav{padding:4px;background:#fff;border-radius:30px;box-shadow:0 2px 12px #35301b0e;border:1px solid #0001}button{border:0;background:none;padding:10px 15px;font:500 13px Arial;color:inherit;border-radius:25px;cursor:pointer}button:hover{background:#eee}button.on{background:#304d42;color:white}#hint{color:#74766e;font-size:12px}body.ref footer{display:none}
+@media(max-width:760px){header,footer{flex-direction:column;gap:8px;top:12px;text-align:center}footer{top:auto;bottom:12px}button{padding:9px 11px}strong{font-size:21px}#hint{display:none}span{font-size:9px;padding:3px}#drawing{top:110px}}
+#levels{position:fixed;top:88px;left:50%;transform:translateX(-50%)}#summary{font-weight:400}#drawing{top:143px;bottom:10px}#hint{display:none}
+@media(max-width:760px){#levels{top:111px}#drawing{top:160px}#levels button{padding:8px 10px}}
+#angles,#tools{display:none}.outside #angles,.outside #tools{display:flex}.outside #options,.outside #views{display:none}.outside{height:100vh;overflow:hidden;background:linear-gradient(#839bb9,#e6dbd8 62%,#f5cfb2);color:#172532}.outside header strong,.outside header small{color:white;text-shadow:0 1px 6px #17324766}.outside #levels{top:24px}#levels{white-space:nowrap}
+@media(max-width:1100px){.outside #levels{top:83px}}
+@media(max-width:760px){.outside #levels{top:109px}#levels button{padding:8px 7px}#levels{max-width:99vw}button{font-size:12px}}
+#real{display:none}.outside.street #real{display:block;position:fixed;right:3%;bottom:86px;background:white;color:#254639;padding:9px 14px;border-radius:24px;font:13px Arial;text-decoration:none}
+@media(max-width:760px){.outside.street #real{bottom:125px}#angles button{padding:8px 7px}}
+@media(min-width:1101px) and (max-width:1290px){.outside #levels{top:80px}}
+
+#walk{position:fixed;bottom:82px;left:3%;background:#234c40;color:white;padding:13px 21px;box-shadow:0 4px 16px #0002}
+#tour{display:none}.walking #tour{display:block}.walking header,.walking footer,.walking #levels,.walking #walk,.walking #real,.walking #tags,.walking #drawing{display:none!important}
+.walking{background:linear-gradient(#86acd0,#f4e1cc 58%);height:100vh;overflow:hidden}.walking canvas{cursor:crosshair}
+#tour nav,#guide,#pad{position:fixed;background:#152924e8;color:white;border:1px solid #fff4;padding:6px;border-radius:22px;box-shadow:0 6px 22px #0002}
+#tour nav{top:16px;left:50%;transform:translateX(-50%);white-space:nowrap}#tour button:hover,#tour button.on{background:#ffffff36}
+#guide{bottom:20px;left:50%;transform:translateX(-50%);text-align:center;padding:13px 19px;width:max-content;max-width:90vw;line-height:1.6;font-size:13px}
+#guide small{color:#c6d9d0}#pad{display:none;left:12px;bottom:16px;touch-action:none}
+@media(max-width:760px){#walk{bottom:130px}#tour button{padding:9px 6px;font-size:11px}}
+@media(pointer:coarse){#pad{display:block}#guide{bottom:112px}#guide small{display:none}}
+</style>
+<div id="tags"></div><div id="drawing" hidden></div>
+<header><div><strong>House 01</strong><small><b id="summary"></b></small></div><nav id="views"><button class="on">3D view</button><button>Plan</button><button>Interior</button><button>Original</button></nav><nav id="angles"><button>Corner</button><button>Front</button><button>Right</button><button>Roof</button><button>360° street</button></nav></header>
+<nav id="levels"><button>Ground</button><button>First</button><button>Second</button><button>Top</button><button>All floors</button></nav>
+<footer><nav id="tools"><button class="on">Exterior</button><button>Spread floors</button><button id="nearby">Neighbors</button></nav><nav id="options"><button class="on">Furniture</button><button>Labels</button><button>Full walls</button></nav><div id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Shift + drag to pan</div><nav id="zoom"><button aria-label="Zoom out">−</button><button id="percent">100%</button><button aria-label="Zoom in">+</button><button>Reset</button></nav></footer>
+<button id="walk">Walk · WASD</button>
+<div id="tour"><nav id="tourFloor"><button>Street</button><button>Ground</button><button>First</button><button>Second</button><button>Top</button><button>Stairs</button><button>Exit walk</button></nav>
+<div id="guide"><b id="where"></b><small>WASD move · Drag to look · ← → turn · Shift faster · Esc exit</small></div>
+<div id="pad"><button data-key="KeyA">◀</button><button data-key="KeyW">▲</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div></div>
+<script src="three.js"></script><script src="house.js"></script><script src="exterior.js"></script><script src="walk.js"></script></html>
