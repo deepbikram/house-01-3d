@@ -3,7 +3,7 @@
  ['Front door','Outside the door, right jamb','Front gate, approach and steps',[-124,166,329],[-154,65,500],'7′9″'],
  ['Parking','Back wall beside stairwell','Parking bay and vehicle gate',[137,176,-285],[500,42,-119],'8′2″'],
  ['Stair entry','Above the first step, facing out', 'Landing and passage from parking',[-57,176,-104],[136,53,-58],'8′2″'],
- ['Side passage','Front corner on parking side','Side gate and passage beside bedroom',[382,164,302],[485,53,92],'7′8″'],
+ ['Side passage','Front corner on parking side','Side gate and passage beside bedroom',[382,164,302],[444,53,87],'7′8″'],
  ]
 
  const open=document.createElement('button')
