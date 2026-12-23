@@ -65,7 +65,12 @@ if(n===0){
 }else run(450,122,true,9,206,-296,337)
 run(176,330,false,8,-235,384);run(236,330,true,8,-379,421)
 run(362,330,true,8,339);run(362,386,true,8,422)
-run(176,423,false,9,-235,450);if(n===0){run(648,415,false,9,899)}
+run(176,423,false,9,-235,n===0?366:450)
+if(n===0){
+ // Leave the hall passage clear to the existing column at x=430.
+ group=upper;box(398,423,64,9,41,wall,148);group=base
+}
+if(n===0){run(648,415,false,9,899)}
 run(648,504,true,8,742);if(n===1){run(167,742,false,16,248,-375,451);run(645,742,false,16,706,-834,908)
 run(451,709,true,8,743);run(451,709,false,8,480);run(608,709,false,8,648)
 }else{
@@ -115,6 +120,7 @@ function draw(){
  frame=0
  if(window.renderCCTV)return window.renderCCTV()
  if(window.walking)return walkFrame()
+ if(typeof outside==='undefined')return
  if(outside)return renderHouse()
  let moving=false
  function ease(x,y){if(Math.abs(x-y)<.0005)return y;moving=true;return x+(y-x)*.19}

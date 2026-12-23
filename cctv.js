@@ -1,16 +1,33 @@
 ;(()=>{ // Lens and aiming point in walk-world coordinates. 21.5 units per foot.
  const points=[
- ['Front door','Outside the door, right jamb','Front gate, approach and steps',[-124,166,329],[-154,65,500],'7′9″'],
- ['Parking','Back wall beside stairwell','Parking bay and vehicle gate',[137,176,-285],[500,42,-119],'8′2″'],
- ['Stair entry','Above the first step, facing out', 'Landing and passage from parking',[-57,176,-104],[136,53,-58],'8′2″'],
- ['Side passage','Front corner on parking side','Side gate and passage beside bedroom',[382,164,302],[444,53,87],'7′8″'],
+ ['Front door','Above the entrance','Front gate and approach',[-124,162,340],[-118,103,508],'7′6″'],
+ ['Courtyard','Inside the front gatepost','Front door and courtyard',[-82,120,501],[42,89,311],'6′7″'],
+ ['Parking','Rear wall of parking bay','Vehicle gate and stair approach',[210,171,-287],[344,100,-41],'8′0″'],
+ ['Stair entry','Parking side of stair entrance','Stair approach and parking bay',[134,170,-39],[359,103,-165],'7′11″'],
+ ['Side passage','Front corner on parking side','Side gate and passage beside bedroom',[389,164,330],[444,53,87],'7′8″']
  ]
 
+ const mounts=new T.Group()
+ points.forEach(([,,,xyz,target])=>{
+   const body=new T.Group()
+   body.position.set(...xyz)
+   body.lookAt(...target)
+   mounts.add(body)
+   function part(geometry,color,z){
+    const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color}))
+    mesh.position.z=z
+    body.add(mesh)
+   }
+   part(new T.BoxGeometry(11,10,19),0xfafafa,-2)
+   part(new T.BoxGeometry(10,9,3),0x182428,8)
+   part(new T.SphereGeometry(3,16,10),0x286086,10)
+ })
  const open=document.createElement('button')
  open.textContent='CCTV'
  open.style.cssText='position:fixed;right:3%;top:46%;background:#103e38;color:white;box-shadow:0 2px 12px #0003'
  open.onclick=()=>location.search='?cctv'
  if(!new URLSearchParams(location.search).has('cctv')){
+  site.add(mounts)
   document.body.append(open)
   const overlay=document.createElement('div')
   overlay.id='cameraMounts'
@@ -25,21 +42,7 @@
    #cameraMounts em{position:absolute;width:8px;height:8px;background:#ffac28;border:1px solid white;border-radius:50%;transform:translate(-50%,-50%)}
   `
   document.body.append(style)
-  const mounts=new T.Group()
-  site.add(mounts)
   const labels=points.map(([name,,,xyz,target],i)=>{
-   const body=new T.Group()
-   body.position.set(...xyz)
-   body.lookAt(...target)
-   mounts.add(body)
-   function part(geometry,color,z){
-    const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color}))
-    mesh.position.z=z
-    body.add(mesh)
-   }
-   part(new T.BoxGeometry(11,10,19),0xfafafa,-2)
-   part(new T.BoxGeometry(10,9,3),0x182428,8)
-   part(new T.SphereGeometry(3,16,10),0x286086,10)
    const line=document.createElement('i'),dot=document.createElement('em'),button=document.createElement('button')
    button.title='0'+(i+1)+' · '+name
    button.setAttribute('aria-label',button.title)
@@ -59,7 +62,7 @@
     const off=v.z>1||v.z< -1||Math.abs(v.x)>1||Math.abs(v.y)>1
     for(const el of [line,dot,button])el.style.visibility=off?'hidden':'visible'
     if(off)return
-    const [dx,dy]=[[-70,-36],[60,-49],[-47,-64],[64,-27]][i]
+    const [dx,dy]=[[-70,-36],[-40,44],[60,-49],[-47,-64],[64,-27]][i]
     const X=Math.max(32,Math.min(innerWidth-32,x+dx))
     let Y=Math.max(30,Math.min(innerHeight-92,y+dy))
     while(used.some(([u,v])=>Math.abs(u-X)<62&&Math.abs(v-Y)<34))Y-=35
@@ -76,6 +79,7 @@
  }
  prepareWalk()
  walkWorld.fog=null
+ walkWorld.add(mounts)
  document.title='House 01 · CCTV'
  const panel=document.createElement('div')
  document.body.className='security'
@@ -100,24 +104,27 @@
   pin.onclick=()=>select(i+1)
   return pin
  })
+ // Checked against ground-floor geometry at the simulated 115° field of view.
+ const visibleFrom=[[2],[1,5],[4],[3],[]]
  let current=0
  function select(i){
   current=i
   buttons.forEach((btn,j)=>btn.classList.toggle('on',i===j))
   const p=points[i-1]
-  $('info').innerHTML=p?`<b>0${i} · ${p[0]}</b><br>${p[1]} · ${p[5]} above local floor<br>${p[2]}<small>Simulated 100° horizontal view · Verify on site</small>`:
-  `<b>Ground floor · Four cameras</b><br>Select a numbered mount for its camera view.<small>Pedestrian gates shown open</small>`
+  $('info').innerHTML=p?`<b>0${i} · ${p[0]}</b><br>${p[1]} · ${p[5]} above local floor<br>${p[2]}<small>Seen by ${visibleFrom.flatMap((ids,j)=>ids.includes(i)?["0"+(j+1)]:[]).join(", ")} · 115° simulation</small>`:
+  `<b>Ground floor · Five cameras</b><br>Select a numbered mount for its camera view.<small>Pedestrian gates shown open</small>`
   update()
  }
  buttons.forEach((btn,i)=>btn.onclick=()=>select(i))
  const lens=new T.PerspectiveCamera(68,16/9,1,8500)
- lens.fov=2*Math.atan(Math.tan(50*Math.PI/180)*9/16)*180/Math.PI
+ lens.fov=2*Math.atan(Math.tan(57.5*Math.PI/180)*9/16)*180/Math.PI
  const map=new T.OrthographicCamera(-1,1,1,-1,1,6000)
  r.shadowMap.enabled=false
  window.renderCCTV=()=>{
   const w=innerWidth,h=innerHeight,overview=current===0
   rooms3.forEach((g,i)=>g.visible=i===0)
   streetParts.visible=false
+  mounts.children.forEach((body,i)=>body.visible=i!==current-1)
   pins.forEach(pin=>pin.hidden=!overview)
   let height=h,width=w
   r.clippingPlanes=[]
@@ -135,6 +142,16 @@
    const p=points[current-1]
    lens.position.set(...p[3]);lens.lookAt(...p[4]);lens.updateProjectionMatrix()
    width=Math.min(w,Math.max(120,h-244)*16/9);height=width*9/16
+  }
+  if(!overview){
+   lens.updateMatrixWorld()
+   for(const id of visibleFrom[current-1]){
+    const v=mounts.children[id-1].position.clone().project(lens)
+    const pin=pins[id-1]
+    pin.hidden=false
+    pin.style.left=(w+v.x*width)/2+'px'
+    pin.style.top=((h-v.y*height)/2+Math.min(34,height*.13))+'px'
+   }
   }
   r.setSize(width,height)
   r.domElement.style.margin='auto'
