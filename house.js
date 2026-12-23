@@ -113,6 +113,7 @@ box(262,353,36,32,34,white);soft(262,353,26,21,3,'#aec4be',33);soft(274,400,31,3
 let a=-.46,b=.93,zoom=1,cx=537,cz=443,A=a,B=b,Z=1,X=cx,Y=cz,mode=0,frame=0,scale
 function draw(){
  frame=0
+ if(window.renderCCTV)return window.renderCCTV()
  if(window.walking)return walkFrame()
  if(outside)return renderHouse()
  let moving=false
